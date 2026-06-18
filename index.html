@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>เกมตัวเลขอันตราย</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <h1>💣 เกมตัวเลขอันตราย</h1>
+      <p class="subtitle">สุ่มเลขลับ 1 ตัว ถ้าใครตอบโดนเลขนั้น แพ้ทันที!</p>
+
+      <div class="setting">
+        <label>กำหนดช่วงตัวเลข</label>
+        <div class="row">
+          <input type="number" id="minInput" value="1" min="1">
+          <span>ถึง</span>
+          <input type="number" id="maxInput" value="100" min="2">
+        </div>
+        <button onclick="startGame()">เริ่มเกมใหม่</button>
+      </div>
+
+      <div id="gameArea" class="game hidden">
+        <div class="rangeBox">
+          ช่วงที่เลือกได้ตอนนี้:
+          <strong id="rangeText">1 - 100</strong>
+        </div>
+
+        <div class="guessArea">
+          <input type="number" id="guessInput" placeholder="ใส่ตัวเลขที่เลือก">
+          <button onclick="makeGuess()">ตอบ</button>
+        </div>
+
+        <p id="message" class="message">เริ่มทายได้เลย</p>
+
+        <div class="history">
+          <h3>ประวัติการตอบ</h3>
+          <ul id="historyList"></ul>
+        </div>
+      </div>
+
+      <button class="smallBtn" onclick="showAnswer()">เฉลยเลขอันตราย</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
