@@ -1,50 +1,26 @@
-<!DOCTYPE html>
-<html lang="th">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>เกมตัวเลขอันตราย</title>
-  <link rel="stylesheet" href="style.css"/>
-</head>
-<body>
-  <main class="container">
-    <section class="card">
-      <h1>💣 เกมตัวเลขอันตราย</h1>
-      <p class="subtitle">สุ่มเลขลับ 1 ตัว ถ้าใครตอบโดนเลขนั้น แพ้ทันที!</p>
-
-      <div class="setting">
-        <label>กำหนดช่วงตัวเลข</label>
-        <div class="row">
-          <input type="number" id="minInput" value="1" min="1">
-          <span>ถึง</span>
-          <input type="number" id="maxInput" value="100" min="2">
-        </div>
-        <button onclick="startGame()">เริ่มเกมใหม่</button>
-      </div>
-
-      <div id="gameArea" class="game hidden">
-        <div class="rangeBox">
-          ช่วงที่เลือกได้ตอนนี้:
-          <strong id="rangeText">1 - 100</strong>
-        </div>
-
-        <div class="guessArea">
-          <input type="number" id="guessInput" placeholder="ใส่ตัวเลขที่เลือก">
-          <button onclick="makeGuess()">ตอบ</button>
-        </div>
-
-        <p id="message" class="message">เริ่มทายได้เลย</p>
-
-        <div class="history">
-          <h3>ประวัติการตอบ</h3>
-          <ul id="historyList"></ul>
-        </div>
-      </div>
-
-      <button class="smallBtn" onclick="showAnswer()">เฉลยเลขอันตราย</button>
-    </section>
-  </main>
-
-  <script src="script.js"></script>
-</body>
-</html>
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teacher Game Hub</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,sans-serif;background:#f5f7fb;color:#1f2937}.top{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:24px}.top h1{margin:0}.wrap{width:min(1100px,calc(100% - 30px));margin:28px auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.card,.panel{background:#fff;border-radius:22px;box-shadow:0 12px 30px #0001}.card{border:0;padding:24px;text-align:left;color:#fff;min-height:190px;cursor:pointer}.card span{font-size:48px}.card h2{margin:14px 0 6px}.c1{background:linear-gradient(135deg,#ef4444,#b91c1c)}.c2{background:linear-gradient(135deg,#f59e0b,#d97706)}.c3{background:linear-gradient(135deg,#8b5cf6,#6d28d9)}.c4{background:linear-gradient(135deg,#06b6d4,#0e7490)}.c5{background:linear-gradient(135deg,#10b981,#047857)}.c6{background:linear-gradient(135deg,#3b82f6,#1d4ed8)}.panel{padding:26px}.hidden{display:none!important}button{border:0;border-radius:14px;padding:12px 18px;background:#6c5ce7;color:#fff;font-size:17px;font-weight:bold;cursor:pointer;margin:5px}input,textarea,select{width:100%;padding:12px;border:2px solid #e5e7eb;border-radius:12px;font-size:17px}textarea{min-height:130px}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.range,.result{margin:20px 0;background:#111827;color:#fff;border-radius:18px;padding:20px;text-align:center;font-size:42px;font-weight:bold}.msg{background:#f8fafc;border-radius:12px;padding:14px;min-height:48px}.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(75px,1fr));gap:10px}.box{font-size:30px;min-height:75px;background:#f59e0b}.letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(42px,1fr));gap:7px}.letters button{margin:0;padding:9px}.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.memory button{aspect-ratio:1;font-size:30px;margin:0}.back{float:right;background:#ffffff33;border:1px solid #ffffff66}@media(max-width:600px){.top{padding-bottom:18px}.back{float:none;margin-top:14px}.range,.result{font-size:32px}}
+</style></head><body><header class="top"><h1>🎮 Teacher Game Hub</h1><p>รวมเกมกิจกรรมสำหรับห้องเรียน</p><button id="back" class="back hidden" onclick="home()">← กลับหน้าหลัก</button></header><main class="wrap">
+<section id="home"><div class="grid">
+<button class="card c1" onclick="openGame('danger')"><span>💣</span><h2>ตัวเลขอันตราย</h2><p>สุ่มเลขลับ ปรับขอบเขต และหาผู้แพ้</p></button>
+<button class="card c2" onclick="openGame('lucky')"><span>🎁</span><h2>Lucky Box</h2><p>เปิดกล่องลุ้นคะแนนและระเบิด</p></button>
+<button class="card c3" onclick="openGame('wheel')"><span>🎡</span><h2>วงล้อสุ่ม</h2><p>สุ่มชื่อ กลุ่ม หรือภารกิจ</p></button>
+<button class="card c4" onclick="openGame('word')"><span>🔤</span><h2>Guess the Word</h2><p>ทายคำศัพท์ทีละตัวอักษร</p></button>
+<button class="card c5" onclick="openGame('memory')"><span>🧠</span><h2>Memory Match</h2><p>เปิดการ์ดจับคู่</p></button>
+<button class="card c6" onclick="openGame('random')"><span>🎲</span><h2>Randomizer</h2><p>สุ่มชื่อหรือรายการแบบไม่ซ้ำ</p></button>
+</div></section>
+<section id="danger" class="panel hidden"><h2>💣 เกมตัวเลขอันตราย</h2><div class="row"><label>เริ่มต้น<input id="dmin" type="number" value="1"></label><label>สิ้นสุด<input id="dmax" type="number" value="100"></label><label>ผู้เล่น<input id="dplayers" type="number" value="4" min="2"></label></div><button onclick="startDanger()">เริ่มเกม</button><div id="dplay" class="hidden"><h3 id="dturn"></h3><div id="drange" class="range"></div><input id="dguess" type="number" placeholder="ใส่ตัวเลข"><button onclick="guessDanger()">ตอบ</button><p id="dmsg" class="msg"></p><button onclick="alert('เลขอันตรายคือ '+secret)">เฉลย</button><ol id="dhist"></ol></div></section>
+<section id="lucky" class="panel hidden"><h2>🎁 Lucky Box</h2><div class="row"><label>จำนวนกล่อง<input id="bcount" type="number" value="12" min="6" max="30"></label><label>จำนวนระเบิด<input id="bombs" type="number" value="2" min="1"></label></div><button onclick="startBoxes()">สร้างกล่อง</button><p id="bmsg" class="msg"></p><div id="boxes" class="boxes"></div></section>
+<section id="wheel" class="panel hidden"><h2>🎡 วงล้อสุ่ม</h2><textarea id="witems">ทีมสีแดง\nทีมสีฟ้า\nทีมสีเขียว\nทีมสีเหลือง</textarea><label><input id="wremove" type="checkbox" style="width:auto"> ลบรายการที่สุ่มแล้ว</label><div id="wresult" class="result">พร้อมสุ่ม</div><button onclick="spin()">หมุนวงล้อ</button><button onclick="wpool=[];wresult.textContent='พร้อมสุ่ม'">รีเซ็ต</button></section>
+<section id="word" class="panel hidden"><h2>🔤 Guess the Word</h2><input id="wordInput" placeholder="เช่น ELEPHANT"><button onclick="startWord()">เริ่มเกม</button><button onclick="randomWord()">สุ่มคำตัวอย่าง</button><div id="masked" class="result">_ _ _</div><div id="letters" class="letters"></div><p id="wordmsg" class="msg"></p><p>ทายผิด <b id="wrong">0</b>/6</p></section>
+<section id="memory" class="panel hidden"><h2>🧠 Memory Match</h2><select id="pairs"><option value="6">6 คู่</option><option value="8" selected>8 คู่</option><option value="10">10 คู่</option></select><button onclick="startMemory()">เริ่มเกม</button><p id="mmsg" class="msg"></p><div id="mgrid" class="memory"></div></section>
+<section id="random" class="panel hidden"><h2>🎲 Randomizer</h2><textarea id="ritems">กานต์\nแก้ม\nต้น\nน้ำ\nฟ้า</textarea><label><input id="norepeat" type="checkbox" style="width:auto"> สุ่มแบบไม่ซ้ำ</label><div id="rresult" class="result">?</div><button onclick="randomize()">สุ่ม</button><button onclick="rpool=[];rhist.innerHTML='';rresult.textContent='?'">รีเซ็ต</button><ol id="rhist"></ol></section>
+</main><script>
+const ids=['danger','lucky','wheel','word','memory','random'];function openGame(id){home.classList.add('hidden');ids.forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');back.classList.remove('hidden');scrollTo(0,0)}function home(){ids.forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById('home').classList.remove('hidden');back.classList.add('hidden')}
+let secret,lo,hi,turn,total,over;function startDanger(){lo=+dmin.value;hi=+dmax.value;total=Math.max(2,+dplayers.value||2);if(lo>=hi)return alert('ช่วงเลขไม่ถูกต้อง');secret=Math.floor(Math.random()*(hi-lo+1))+lo;turn=1;over=false;dhist.innerHTML='';dplay.classList.remove('hidden');updateD();dmsg.textContent='เริ่มเกมแล้ว'}function updateD(){drange.textContent=lo+' - '+hi;dturn.textContent='ผู้เล่น '+turn}function guessDanger(){if(over)return;let g=+dguess.value;if(!Number.isInteger(g)||g<lo||g>hi)return alert('เลือกเลขในช่วง '+lo+' - '+hi);let li=document.createElement('li');if(g===secret){li.textContent='ผู้เล่น '+turn+' เลือก '+g+' → 💥 แพ้';dmsg.textContent='💥 ผู้เล่น '+turn+' แพ้!';over=true}else if(g<secret){lo=g+1;li.textContent=g+' → น้อยกว่า';dmsg.textContent=g+' น้อยกว่าเลขอันตราย'}else{hi=g-1;li.textContent=g+' → มากกว่า';dmsg.textContent=g+' มากกว่าเลขอันตราย'}dhist.prepend(li);if(!over){turn=turn%total+1;updateD()}dguess.value=''}
+let vals=[];function startBoxes(){let n=Math.max(6,Math.min(30,+bcount.value||12)),b=Math.max(1,Math.min(n-1,+bombs.value||2)),re=[5,10,15,20,-5,-10,'×2','🔁'];vals=Array(b).fill('💣');while(vals.length<n)vals.push(re[Math.floor(Math.random()*re.length)]);shuffle(vals);boxes.innerHTML='';vals.forEach((v,i)=>{let x=document.createElement('button');x.className='box';x.textContent='🎁';x.onclick=()=>{x.textContent=v;x.disabled=true;bmsg.textContent=v==='💣'?'💥 เจอระเบิด!':('ผลลัพธ์: '+v)};boxes.appendChild(x)});bmsg.textContent='เลือกกล่องได้เลย'}
+let wpool=[];function spin(){if(!wpool.length)wpool=witems.value.split('\n').map(x=>x.trim()).filter(Boolean);if(!wpool.length)return alert('ไม่มีรายการ');let t=0,z=setInterval(()=>{wresult.textContent=wpool[Math.floor(Math.random()*wpool.length)];if(++t>16){clearInterval(z);let i=Math.floor(Math.random()*wpool.length);wresult.textContent=wpool[i];if(wremove.checked)wpool.splice(i,1)}},70)}
+const samples=['ELEPHANT','BANANA','SCHOOL','TEACHER','ENGLISH','RAINBOW','BUTTERFLY','COMPUTER'];let active='',guessed=new Set(),wc=0;function randomWord(){wordInput.value=samples[Math.floor(Math.random()*samples.length)];startWord()}function startWord(){active=wordInput.value.toUpperCase().replace(/[^A-Z]/g,'');if(!active)return alert('ใส่คำภาษาอังกฤษ');guessed=new Set();wc=0;wrong.textContent=0;letters.innerHTML='';'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(c=>{let b=document.createElement('button');b.textContent=c;b.onclick=()=>{b.disabled=true;guessed.add(c);if(!active.includes(c))wrong.textContent=++wc;drawWord();if([...active].every(x=>guessed.has(x)))wordmsg.textContent='🎉 ถูกต้อง! '+active;else if(wc>=6){wordmsg.textContent='คำตอบคือ '+active;masked.textContent=active.split('').join(' ');[...letters.children].forEach(x=>x.disabled=true)}};letters.appendChild(b)});wordmsg.textContent='เริ่มทายได้';drawWord()}function drawWord(){masked.textContent=[...active].map(x=>guessed.has(x)?x:'_').join(' ')}
+const icons=['🐶','🐱','🐼','🦁','🐸','🐵','🦊','🐰','🐯','🐨'];let deck=[],flipped=[],lock=false,matched=0;function startMemory(){let n=+pairs.value,arr=icons.slice(0,n);deck=shuffle([...arr,...arr]);flipped=[];lock=false;matched=0;mgrid.innerHTML='';deck.forEach((v,i)=>{let b=document.createElement('button');b.textContent='❓';b.onclick=()=>flip(i,b);mgrid.appendChild(b)});mmsg.textContent='เปิดการ์ดครั้งละ 2 ใบ'}function flip(i,b){if(lock||flipped.some(x=>x.i===i)||b.disabled)return;b.textContent=deck[i];flipped.push({i,b});if(flipped.length===2){lock=true;let[a,c]=flipped;if(deck[a.i]===deck[c.i]){a.b.disabled=c.b.disabled=true;matched+=2;flipped=[];lock=false;if(matched===deck.length)mmsg.textContent='🎉 จับคู่ครบแล้ว'}else setTimeout(()=>{a.b.textContent=c.b.textContent='❓';flipped=[];lock=false},700)}}
+let rpool=[];function randomize(){if(!norepeat.checked||!rpool.length)rpool=ritems.value.split('\n').map(x=>x.trim()).filter(Boolean);if(!rpool.length)return alert('ไม่มีรายการ');let i=Math.floor(Math.random()*rpool.length),v=rpool[i];rresult.textContent=v;let li=document.createElement('li');li.textContent=v;rhist.prepend(li);if(norepeat.checked)rpool.splice(i,1)}function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+</script></body></html>
